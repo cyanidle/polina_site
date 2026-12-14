@@ -14,3 +14,16 @@ services:
       - RRTYPE=A
       - DELETE_ON_STOP=false
       - DNS_SERVER=1.1.1.1
+
+  ddns-mtg:
+    container_name: ddns-mtg
+    image: oznu/cloudflare-ddns:latest
+    restart: always
+    environment:
+      - API_KEY=${CF_API_KEY}
+      - ZONE=hardgrizz.art
+      - SUBDOMAIN=mtg
+      - PROXIED=false
+      - RRTYPE=A
+      - DELETE_ON_STOP=false
+      - DNS_SERVER=1.1.1.1
